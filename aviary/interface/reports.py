@@ -11,6 +11,7 @@ from openmdao.utils.reports_system import register_report
 
 from aviary.core.aviary_problem import AviaryProblem
 from aviary.interface.utils import write_markdown_variable_table
+from aviary.utils.branding import report_banner
 from aviary.utils.named_values import NamedValues
 from aviary.utils.utils import wrapped_convert_units
 from aviary.variable_info.enums import ProblemType
@@ -317,6 +318,7 @@ def mission_report(prob: AviaryProblem, **kwargs):
             if multi_mission:
                 f.write(f'\n\n\n# MULTIMISSION: {name}\n\n')
 
+            f.write(f'{report_banner()}\n')
             f.write('# MISSION SUMMARY')
             write_markdown_variable_table(
                 f,

@@ -2,17 +2,59 @@
 <html lang="en">
 
 <head>
-  <title>Designed Aircraft 3D Model</title>
+  <title>Rolls-Royce Aviary — designed aircraft 3D model</title>
+  <link rel="icon" href="rolls-royce-logo.png" />
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://unpkg.com/aframe-orbit-controls@1.3.2/dist/aframe-orbit-controls.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, Montserrat, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: #111111;
+    }
+
+    #rr-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 56px;
+      padding: 0 20px;
+      background: #FFFFFF;
+      border-bottom: 3px solid #10069F;
+      box-sizing: border-box;
+    }
+
+    #rr-header img {
+      height: 40px;
+    }
+
+    #rr-header .rr-title {
+      color: #10069F;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    a-scene {
+      display: block;
+      width: 100%;
+      height: 640px;
+    }
+
+
+  </style>
 </head>
 
 <body>
-  <a-scene>
+  <div id="rr-header">
+    <img src="rolls-royce-logo.png" alt="Rolls-Royce" />
+    <span class="rr-title">Rolls-Royce Aviary &mdash; designed aircraft 3D model</span>
+  </div>
+  <a-scene embedded>
       $camera_entity
 
     <a-assets>
-      <img id="logo" src="aviary_airlines.png" crossorigin="anonymous" />
+      <img id="logo" src="rolls_royce_livery.png" crossorigin="anonymous" />
     </a-assets>
 
     <a-entity id="target" position="0 0 0" rotation="0 45 90">
@@ -21,7 +63,7 @@
 
     </a-entity>
 
-    <a-sky color="#87CEEB"></a-sky>
+    <a-sky color="#DCDDE8"></a-sky>
 
   </a-scene>
 </body>
