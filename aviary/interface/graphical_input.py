@@ -14,6 +14,8 @@ from matplotlib.figure import Figure
 # used for unit conversion of numerical data
 from openmdao.utils.units import convert_units
 
+from aviary.utils.branding import PRODUCT_NAME, RR_ACCENT, RR_BLUE, RR_TEAL
+
 try:
     from numpy import trapz
 except ImportError:
@@ -124,7 +126,7 @@ class AviaryMissionEditor(tk.Tk):
         ]
 
         super().__init__()
-        self.title('Mission Design Utility')
+        self.title(f'{PRODUCT_NAME} — mission design utility')
         self.protocol('WM_DELETE_WINDOW', self.close_window)
         self.macOS = platform.system() == 'Darwin'
         self.default_font = font.nametofont('TkDefaultFont')
@@ -141,18 +143,18 @@ class AviaryMissionEditor(tk.Tk):
                 'foreground_primary': '#000000',
                 'foreground_secondary': '#999999',
                 'crosshair': '#EE0000',
-                'lines': ['#0209c6', '#aa00aa'],
+                'lines': [RR_BLUE, RR_TEAL],
                 'image': 'dark_mode.png',
-                'hover': '#63ebeb',
+                'hover': '#DCDBF2',
             },
             'dark': {
                 'background_primary': '#1e1e1e',
                 'foreground_primary': '#FEFEFE',
                 'foreground_secondary': '#CCCCCC',
                 'crosshair': '#EE0000',
-                'lines': ['#00b6f2', '#ffff00'],
+                'lines': [RR_ACCENT, '#00b6f2'],
                 'image': 'light_mode.png',
-                'hover': '#007acc',
+                'hover': RR_BLUE,
             },
         }
         self.style_combobox = ttk.Style()
@@ -203,8 +205,12 @@ class AviaryMissionEditor(tk.Tk):
         # Set the window icon, provides 2 sizes of logos to prevent blurry icons
         self.iconphoto(
             False,
-            tk.PhotoImage(file=os.path.join(self.source_directory, 'static', 'aviary_logo_16.png')),
-            tk.PhotoImage(file=os.path.join(self.source_directory, 'static', 'aviary_logo_32.png')),
+            tk.PhotoImage(
+                file=os.path.join(self.source_directory, 'static', 'rolls_royce_logo_16.png')
+            ),
+            tk.PhotoImage(
+                file=os.path.join(self.source_directory, 'static', 'rolls_royce_logo_32.png')
+            ),
         )
 
         # ------
@@ -864,8 +870,12 @@ class AviaryMissionEditor(tk.Tk):
         # Set the window icon, provides 2 sizes of logos to prevent blurry icons
         popup.iconphoto(
             False,
-            tk.PhotoImage(file=os.path.join(self.source_directory, 'static', 'aviary_logo_16.png')),
-            tk.PhotoImage(file=os.path.join(self.source_directory, 'static', 'aviary_logo_32.png')),
+            tk.PhotoImage(
+                file=os.path.join(self.source_directory, 'static', 'rolls_royce_logo_16.png')
+            ),
+            tk.PhotoImage(
+                file=os.path.join(self.source_directory, 'static', 'rolls_royce_logo_32.png')
+            ),
         )
         popup.resizable(False, False)
         popup.title(pop_title)

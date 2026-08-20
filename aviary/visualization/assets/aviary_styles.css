@@ -1,20 +1,53 @@
+/* Rolls-Royce visual identity for the Aviary dashboard. */
+
+:root {
+    --rr-blue: #10069F;
+    --rr-blue-dark: #0B0470;
+    --rr-white: #FFFFFF;
+    --rr-black: #111111;
+    --rr-grey: #F2F2F4;
+    --rr-border: #E5E5EA;
+    --rr-font: Inter, Montserrat, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body,
+.bk-root {
+    font-family: var(--rr-font);
+    color: var(--rr-black);
+    background: var(--rr-white);
+}
+
 a.title {
     font-size: var(--type-ramp-plus-2-font-size);
     line-height: var(--type-ramp-plus-2-line-height);
+    font-family: var(--rr-font);
+    letter-spacing: 0.01em;
 }
 
 nav#header {
     height: 22px;
+    background: var(--rr-blue);
+}
+
+#header .title,
+#header a.title {
+    color: var(--rr-white);
 }
 
 :host(.bk-above) .bk-header .bk-tab, :host(.bk-left) .bk-header .bk-tab, :host(.bk-right) .bk-header .bk-tab, :host(.bk-below) .bk-header .bk-tab {
     border-width: 1px;
+    border-color: var(--rr-border);
     padding-bottom: 5px;
     line-height: 10px;
+    font-family: var(--rr-font);
+    color: var(--rr-blue);
 }
 
 .bk-header .bk-tab.bk-active {
-    background: #ededed !important;
+    background: var(--rr-grey) !important;
+    color: var(--rr-blue) !important;
+    border-bottom: 3px solid var(--rr-blue) !important;
+    font-weight: 600;
 }
 
 .bk-header .bk-tab {
@@ -22,14 +55,30 @@ nav#header {
 }
 
 :host(.save-button) .bk-btn {
-    background: #989898;
-    border: 2px solid black;
+    background: var(--rr-white);
+    color: var(--rr-blue);
+    border: 2px solid var(--rr-blue);
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
     font-size: 10pt;
+    padding: 4px 18px;
+}
+
+:host(.save-button) .bk-btn:hover {
+    background: var(--rr-blue);
+    color: var(--rr-white);
 }
 
 p.pane_doc {
-    background: #dddddd;
-    border: 2px solid black;
-    padding: 10px;
-    font-size: 18pt;
+    background: var(--rr-grey);
+    border: 1px solid var(--rr-border);
+    border-left: 5px solid var(--rr-blue);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-family: var(--rr-font);
+    font-size: 14pt;
+    line-height: 1.45;
+    color: var(--rr-black);
 }

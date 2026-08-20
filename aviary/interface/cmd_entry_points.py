@@ -6,6 +6,7 @@ from aviary.interface.graphical_input import _exec_flight_profile, _setup_flight
 from aviary.interface.plot_drag_polar import _exec_plot_drag_polar, _setup_plot_drag_polar_parser
 from aviary.interface.run_aviary import _exec_run_aviary, _setup_run_aviary_parser
 from aviary.interface.installation_test import _exec_installation_test, _setup_installation_test
+from aviary.utils.branding import PRODUCT_NAME, cli_banner
 from aviary.utils.aero_table_conversion_cmd import _exec_ATC, _setup_ATC_parser
 from aviary.utils.engine_deck_conversion_cmd import _exec_EDC, _setup_EDC_parser
 from aviary.utils.fortran_to_aviary import _exec_F2A, _setup_F2A_parser
@@ -143,8 +144,10 @@ def aviary_cmd():
     else:
         user_args = []
 
+    print(cli_banner())
+
     parser = argparse.ArgumentParser(
-        description='aviary Command Line Tools',
+        description=f'{PRODUCT_NAME} command line tools',
         #  epilog='Use -h after any sub-command for sub-command help, '
         #  'for example, "openmdao tree -h" for help on the "tree" '
         #  'command. If using a tool on a script that takes its own '
@@ -185,7 +188,7 @@ def aviary_cmd():
             from importlib.metadata import version
 
             aviary_version: str = version('aviary')
-            print(f'Aviary version: {aviary_version}')
+            print(f'{PRODUCT_NAME} version: {aviary_version}')
             return
 
         if unknown:

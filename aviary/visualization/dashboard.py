@@ -40,6 +40,13 @@ except BaseException:
 from dymos.visualization.timeseries.bokeh_timeseries_report import _meta_tree_subsys_iter
 from openmdao.utils.om_warnings import issue_warning
 
+from aviary.utils.branding import (
+    PRODUCT_NAME,
+    RR_BLUE,
+    RR_BORDER,
+    RR_PALETTE,
+    style_bokeh_figure,
+)
 from aviary.variable_info.variable_meta_data import CoreMetaData
 from aviary.visualization.aircraft_3d_model import Aircraft3DModel
 
@@ -528,8 +535,12 @@ def create_aircraft_3d_file(recorder_file, reports_dir, outfilepath):
     # texture for the aircraft. Need to copy it to the reports directory
     #  next to the HTML file
     shutil.copy(
-        aviary_dir.joinpath('visualization/assets/aviary_airlines.png'),
-        reports_dir / 'aviary_airlines.png',
+        aviary_dir.joinpath('visualization/assets/rolls_royce_livery.png'),
+        reports_dir / 'rolls_royce_livery.png',
+    )
+    shutil.copy(
+        aviary_dir.joinpath('visualization/assets/rolls-royce-logo.png'),
+        reports_dir / 'rolls-royce-logo.png',
     )
 
     aircraft_3d_model = Aircraft3DModel(recorder_file)
@@ -554,10 +565,11 @@ def create_optimization_history_plot(case_recorder, df):
 
     # Create a Bokeh figure
     plotting_figure = figure(
-        title='Optimization History',
+        title='Optimization history',
         width=1000,
         height=600,
     )
+    style_bokeh_figure(plotting_figure)
     plotting_figure.title.align = 'center'
     plotting_figure.yaxis.visible = False
     plotting_figure.xaxis.axis_label = 'Iterations'
@@ -565,13 +577,13 @@ def create_optimization_history_plot(case_recorder, df):
     plotting_figure.title.text_font_size = '25px'
 
     # Choose a palette
-    palette = Category20[20]
+    palette = list(RR_PALETTE) + list(Category20[20])
 
     # Plot each time series and keep references to the renderers
     renderers = {}
     variable_names = list(df.columns)[1:]
     for i, variable_name in enumerate(variable_names):
-        color = palette[i % 20]
+        color = palette[i % len(palette)]
 
         renderers[variable_name] = plotting_figure.line(
             x='iter_count',
@@ -637,7 +649,7 @@ def create_optimization_history_plot(case_recorder, df):
         styles={
             'overflow-y': 'scroll',
             'height': '500px',
-            'border': '1px solid #ddd',
+            'border': f'1px solid {RR_BORDER}',
             'padding': '10px',
         }
     )
@@ -852,11 +864,17 @@ def _create_interactive_xy_plot_mission_variables(documentation, problem_recorde
                 ],
             )
 
-            colors = d3['Category20'][20][0::2] + d3['Category20'][20][1::2]
+            style_bokeh_figure(p)
+
+            colors = (
+                list(RR_PALETTE)
+                + list(d3['Category20'][20][0::2])
+                + list(d3['Category20'][20][1::2])
+            )
             legend_data = []
             phases = sorted(phases, key=str.casefold)
             for i, phase in enumerate(phases):
-                color = colors[i % 20]
+                color = colors[i % len(colors)]
                 scatter_plot = p.scatter(
                     'x',
                     'y',
@@ -959,19 +977,20 @@ def create_payload_range_frame(title, results_tabs_list, documentation, csv_file
 
         # Create Bokeh figure with hover tool
         p = figure(
-            title='Aircraft Payload-Range Envelope',
+            title='Aircraft payload-range envelope',
             x_axis_label='Range (NM)',
             y_axis_label='Payload (lbs)',
             width=600,
             height=400,
             tools=['pan,wheel_zoom, hover, box_zoom,reset,save'],
         )
+        style_bokeh_figure(p)
         p.hover.tooltips = [('Point', '@point_name'), ('Range (NM)', '@x'), ('Payload (lbs)', '@y')]
         # Add scatter points
-        p.scatter('x', 'y', size=10, color='rgb(0, 212, 169)', source=source)
+        p.scatter('x', 'y', size=10, color=RR_BLUE, source=source)
 
         # Add lines connecting the points to show envelope
-        p.line('x', 'y', line_width=2, color='rgb(0, 212, 169)', source=source)
+        p.line('x', 'y', line_width=2, color=RR_BLUE, source=source)
 
         # Create Panel pane with the chart
         chart_pane = pn.pane.Bokeh(p)
@@ -1299,6 +1318,18 @@ def dashboard(script_name, port=0, run_in_background=False):
         reports_dir / 'mission_summary.md',
     )
 
+    # Propulsion summary. Aviary sizes the airframe around a given engine deck; the propulsion
+    # report is surfaced next to the mission results so the engine data is easy to find.
+    propulsion_report = reports_dir / 'subsystems' / 'propulsion.md'
+    if propulsion_report.is_file():
+        create_report_frame(
+            'Propulsion (engine deck)',
+            results_tabs_list,
+            'Engine deck and propulsion sizing results for the modelled aircraft.',
+            'markdown',
+            propulsion_report,
+        )
+
     # Run status pane
     create_table_pane_from_json(
         'Run status pane',
@@ -1418,12 +1449,13 @@ def dashboard(script_name, port=0, run_in_background=False):
     status_string_for_header = get_run_status(reports_dir / 'status.json')
 
     template = pn.template.FastListTemplate(
-        title=f'Aviary Dashboard for {script_name}:  {status_string_for_header}',
-        logo='assets/aviary_logo.png',
-        favicon='assets/aviary_logo.png',
+        title=f'{PRODUCT_NAME} dashboard for {script_name}:  {status_string_for_header}',
+        logo='assets/rolls-royce-logo.png',
+        favicon='assets/rolls-royce-logo.png',
         main=[tabs],
-        accent_base_color='black',
-        header_background='rgb(0, 212, 169)',
+        accent_base_color=RR_BLUE,
+        header_background=RR_BLUE,
+        header_color='white',
         header=header,
         background_color='white',
         theme=pn.theme.DefaultTheme,

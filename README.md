@@ -1,4 +1,9 @@
-# Aviary -- NASA's aircraft design tool
+<img src="docs/assets/rolls-royce-logo.png" alt="Rolls-Royce" height="64">
+
+# Rolls-Royce Aviary
+
+Rolls-Royce Aviary is a Rolls-Royce branded distribution of [Aviary](https://github.com/OpenMDAO/Aviary), NASA's aircraft design tool.
+The branding covers the dashboard, generated reports, plots, CLI banner and docs only; all modelling code, licences and attribution remain NASA's / OpenMDAO's.
 
 Aviary is an aircraft analysis, design, and optimization tool built on top of the Python-based optimization framework [OpenMDAO](https://github.com/OpenMDAO/OpenMDAO). 
 Aviary incorporates aircraft sizing equations from its predecessors [GASP (General Aviation Synthesis Program)](https://ntrs.nasa.gov/api/citations/19810010563/downloads/19810010563.pdf) and [FLOPS (Flight Optimization System)](https://software.nasa.gov/software/LAR-18934-1).

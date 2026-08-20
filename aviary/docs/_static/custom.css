@@ -1,3 +1,26 @@
+/* Rolls-Royce visual identity for the documentation. */
+html {
+  --pst-color-primary: #10069F;
+  --pst-color-link: #10069F;
+  --pst-color-link-hover: #0B0470;
+  --pst-color-inline-code: #10069F;
+}
+
+.bd-header,
+.bd-header .navbar-header-items {
+  background: #FFFFFF !important;
+  border-bottom: 3px solid #10069F;
+}
+
+.bd-header .navbar-brand,
+.bd-header .navbar-nav a.nav-link {
+  color: #10069F !important;
+}
+
+h1, h2, h3 {
+  color: #10069F;
+}
+
 .bd-main .bd-content .bd-article-container {
   max-width: 100%;  /* default is 60em */
 }

@@ -1,9 +1,9 @@
 # Book settings
 # Learn more at https://jupyterbook.org/customize/config.html
 
-title: ""
+title: "Rolls-Royce Aviary"
 author: Aviary team at NASA
-logo: aviary.png
+logo: rolls-royce-logo.png
 copyright: '2026'
 
 # Force re-execution of notebooks on each build.
@@ -31,7 +31,7 @@ repository:
 html:
   use_issues_button: true
   use_repository_button: true
-  favicon : "aviary_logo.png"
+  favicon : "rolls-royce-logo.png"
   extra_css:
     - custom.css
     - version_switcher.css

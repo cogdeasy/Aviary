@@ -4,10 +4,12 @@ from enum import IntEnum
 from string import Template
 from typing import Iterator, List, Tuple
 
+import numpy as np
 import openmdao.api as om
 from openmdao.utils.om_warnings import issue_warning
 
 import aviary.api as av
+from aviary.utils.branding import RR_BLUE
 
 
 class WingType(IntEnum):
@@ -153,7 +155,7 @@ def complete_solid(quad1, quad2):
     return quads_to_complete_solid
 
 
-def quad3d_to_triangle_entities(quad):
+def quad3d_to_triangle_entities(quad, color='white'):
     """
     Given a quadrilateral object, generate the HTML that defines the
     triangles that generate that quad.
@@ -162,6 +164,8 @@ def quad3d_to_triangle_entities(quad):
     ----------
     quad : Quad3D
         Quadrilateral input.
+    color : str
+        Colour of the generated surfaces.
 
     Returns
     -------
@@ -170,13 +174,13 @@ def quad3d_to_triangle_entities(quad):
     """
     vertices = quad.vertices
     entities = f"""
-            <a-triangle color="white" 
+            <a-triangle color="{color}" 
             vertex-a="{vertices[0]}" 
             vertex-b="{vertices[1]}" 
             vertex-c="{vertices[2]}" 
             material="side: double"></a-triangle>
 
-            <a-triangle color="white" 
+            <a-triangle color="{color}" 
             vertex-a="{vertices[2]}" 
             vertex-b="{vertices[3]}" 
             vertex-c="{vertices[0]}" 
@@ -247,15 +251,18 @@ class AircraftModelReader(object):
         self._problem_metadata = cr.problem_metadata
 
         model_options = cr.list_model_options(out_stream=None)
-        try:
-            self.aviary_options = model_options['root']['aviary_options']
-        except KeyError:
+        # Older recordings store the options on the root system, newer ones only on the
+        # subsystems that declare them, so fall back to the first system that has them.
+        self.aviary_options = None
+        for system_options in model_options.values():
+            if 'aviary_options' in system_options:
+                self.aviary_options = system_options['aviary_options']
+                break
+        if self.aviary_options is None:
             issue_warning(
-                f'The case recorder file {self._case_recorder_file} does not have any metadata for the root system'
+                f'The case recorder file {self._case_recorder_file} does not have any aviary options metadata'
             )
             self.aviary_options = av.AviaryValues()
-
-            # <class 'aviary.utils.aviary_values.AviaryValues'>
 
         if 'final' not in cr.list_cases():
             raise AircraftModelReaderError(
@@ -297,7 +304,7 @@ class AircraftModelReader(object):
         """
         try:
             val = self._final_case.get_val(var_prom_name, units=units)
-            return float(val)
+            return float(np.squeeze(val))
         except KeyError:
             pass
 
@@ -306,7 +313,7 @@ class AircraftModelReader(object):
             # the phrase "_OVERRIDE" in a variable indicates it is a calculated value that we are discarding
             if prom_name == var_prom_name and '_OVERRIDE' not in abs_name:
                 val = self._final_case.get_val(abs_name, units=units)
-                return float(val)
+                return float(np.squeeze(val))
 
         raise AircraftModelReaderError(f'Promoted name {var_prom_name} not found in final case')
 
@@ -362,10 +369,21 @@ class Fuselage(object):
             self._length = self._reader.get_variable_from_case(
                 'aircraft:fuselage:length', units='ft'
             )
-            self._radius = (
-                self._reader.get_variable_from_case('aircraft:fuselage:avg_diameter', units='ft')
-                / 2.0
-            )
+            try:
+                diameter = self._reader.get_variable_from_case(
+                    'aircraft:fuselage:avg_diameter', units='ft'
+                )
+            except AircraftModelReaderError:
+                # FLOPS based models describe the fuselage by its maximum width and height
+                # rather than by an average diameter.
+                width = self._reader.get_variable_from_case(
+                    'aircraft:fuselage:max_width', units='ft'
+                )
+                height = self._reader.get_variable_from_case(
+                    'aircraft:fuselage:max_height', units='ft'
+                )
+                diameter = (width + height) / 2.0
+            self._radius = diameter / 2.0
         except AircraftModelReaderError as e:
             print(f'Warning: Unable to read fuselage variables due to the error: {e} ')
             raise
@@ -489,12 +507,12 @@ class VerticalTail(object):
         entities = ''
         entities += f"""
         <!-- vertical tail -->
-        {quad3d_to_triangle_entities(left_quad)}
-        {quad3d_to_triangle_entities(right_quad)}
+        {quad3d_to_triangle_entities(left_quad, color=RR_BLUE)}
+        {quad3d_to_triangle_entities(right_quad, color=RR_BLUE)}
         """
 
         for quad in quads_to_complete_solid:
-            entities += f'{quad3d_to_triangle_entities(quad)}'
+            entities += f'{quad3d_to_triangle_entities(quad, color=RR_BLUE)}'
         return entities
 
 
@@ -788,9 +806,9 @@ class Engines(object):
                 entities += f"""
                         <!-- engine -->
                         <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage} {distance_from_fuselage}" radius="{self._engine_diameter / 2}" height="{self._engine_length}" 
-                            rotation="0 90 0" color="white"></a-cylinder>
+                            rotation="0 90 0" color="{RR_BLUE}"></a-cylinder>
                         <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage} {-distance_from_fuselage}" radius="{self._engine_diameter / 2}" height="{self._engine_length}" 
-                            rotation="0 90 0" color="white"></a-cylinder>
+                            rotation="0 90 0" color="{RR_BLUE}"></a-cylinder>
                 """
                 # if self._has_propellers:
                 #     propeller_blade_radius = (

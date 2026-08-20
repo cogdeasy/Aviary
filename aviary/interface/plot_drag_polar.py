@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 
+from aviary.utils.branding import PRODUCT_NAME, apply_matplotlib_theme
 from aviary.utils.csv_data_file import read_data_file
 from aviary.utils.functions import get_path
 
@@ -52,7 +53,8 @@ def plot_drag_polar(input_file=None):
 
     window = tk.Tk()
 
-    window.title('Drag Polar Plot')
+    window.title(f'{PRODUCT_NAME} — drag polar plot')
+    apply_matplotlib_theme()
     fig, ax = plt.subplots(nrows=1)
 
     fig.tight_layout(pad=4)
@@ -81,7 +83,7 @@ def plot_drag_polar(input_file=None):
             fixed_values = mach_values
             fixed_label = 'Mach'
 
-        colors = cm.viridis(np.linspace(0, 1, len(fixed_values)))
+        colors = cm.cool(np.linspace(0, 0.85, len(fixed_values)))
         for i, val in enumerate(fixed_values):
             if fix_variable == 'Mach':
                 indices = (mach == fix_value) & (altitude == val)
